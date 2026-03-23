@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat · Phase A</title>
+    <link rel="stylesheet" href="/assets/chat.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="聊天历史">
+        <div class="sidebar-header">
+          <button type="button" id="new-chat-btn" class="btn-new-chat">＋ 新对话</button>
+        </div>
+        <ul class="chat-list" id="chat-list"></ul>
+      </aside>
+
+      <div class="main-panel">
+        <div class="app">
+          <header>
+            <div>
+              <h1>对话</h1>
+              <div class="sub">
+                本页调用同源的 <code>/v1/chat/completions</code>（非流式 + 内置工具）。历史保存在本机浏览器。
+              </div>
+            </div>
+            <div class="model-row">
+              <label for="model-select">模型</label>
+              <select id="model-select" aria-label="选择模型">
+                <option value="gpt-5" selected>gpt-5</option>
+                <option value="supermind-agent-v1">supermind-agent-v1</option>
+                <option value="deepseek">deepseek</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+                <option value="kimi-k2.5">kimi-k2.5</option>
+                <option value="grok-4-fast">grok-4-fast</option>
+              </select>
+            </div>
+          </header>
+
+          <div id="messages" class="messages" aria-live="polite">
+            <p class="empty-hint">在下方输入问题，按 Enter 发送（Shift+Enter 换行）。</p>
+          </div>
+
+          <form id="composer-form" class="composer" autocomplete="off">
+            <textarea
+              id="user-input"
+              rows="2"
+              placeholder="输入消息…"
+              aria-label="消息内容"
+            ></textarea>
+            <div class="composer-actions">
+              <button type="submit" id="send-btn">发送</button>
+              <button type="button" id="stop-btn" class="btn-stop is-hidden" aria-label="停止当前请求">
+                停止
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

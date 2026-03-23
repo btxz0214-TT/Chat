@@ -1,0 +1,6 @@
+{
+  "repo_url": "https://github.com/YOUR_USERNAME/YOUR_PUBLIC_REPO",
+  "service_name": "your-unique-service-name",
+  "branch": "main",
+  "port": 8000
+}
